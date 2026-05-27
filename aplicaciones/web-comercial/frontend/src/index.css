@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Claras */
+    --bg-primary: #f8fafc;
+    /* slate-50 */
+    --bg-secondary: #ffffff;
+    /* white */
+    --bg-tertiary: #f1f5f9;
+    /* slate-100 */
+
+    --text-primary: #1e293b;
+    /* slate-800 */
+    --text-secondary: #475569;
+    /* slate-600 */
+    --text-tertiary: #94a3b8;
+    /* slate-400 */
+
+    --border-color: #e2e8f0;
+    /* slate-200 */
+    --border-light: #f1f5f9;
+    /* slate-100 */
+  }
+
+  .dark {
+    /* Oscuras - Azul profundo elegante */
+    --bg-primary: #0f172a;
+    /* slate-900 (Fondo principal) */
+    --bg-secondary: #1e293b;
+    /* slate-800 (Tarjetas) */
+    --bg-tertiary: #334155;
+    /* slate-700 (Hover/Bordes) */
+
+    --text-primary: #f8fafc;
+    /* slate-50 */
+    --text-secondary: #cbd5e1;
+    /* slate-300 */
+    --text-tertiary: #94a3b8;
+    /* slate-400 */
+
+    --border-color: #334155;
+    /* slate-700 */
+    --border-light: #1e293b;
+    /* slate-800 */
+  }
+
+  body {
+    @apply bg-bg-primary text-text-primary transition-colors duration-300;
+  }
+}

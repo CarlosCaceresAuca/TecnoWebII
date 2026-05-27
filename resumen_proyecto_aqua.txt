@@ -1,0 +1,25 @@
+RESUMEN GENERAL DEL PROYECTO: AQUA DE BELÉN (PERFUMERÍA)
+
+A continuación se detallan las mejoras, correcciones y funcionalidades implementadas para garantizar la estabilidad y operatividad del sistema:
+
+1. INFRAESTRUCTURA Y BACKEND
+- Consolidación de Puertos: Se cambió el puerto del backend a 8081 en 'application.properties' para evitar conflictos con servicios de Oracle (TNSListener).
+- Gestión de Inventario Manual: Se implementaron endpoints POST para Lotes y Sublotes, permitiendo la inyección de stock sin depender exclusivamente del flujo de compras.
+- Integridad de Datos: Se crearon scripts (Python) y DTOs para manejar la persistencia de productos, historial de precios y stock inicial.
+- Base de Datos: Limpieza y recarga de categorías específicas de perfumería (eliminando categorías de comestibles).
+
+2. FRONTEND Y UI/UX (React + Tailwind)
+- Consistencia Visual (Dark Mode): Se eliminaron fondos blancos hardcodeados en los modales de Ventas, Compras, Clientes, Reservas, Lotes y Sublotes. Ahora todo el sistema utiliza variables de tema premium.
+- Corrección de Paginación: Se aumentó el tamaño de las peticiones GET de 10 a 100 registros para asegurar que todos los productos (incluyendo nuevos como "Axe") sean visibles.
+- Tabla de Productos: Se implementó un contenedor con scroll vertical (max-height y overflow-y) para manejar listas extensas sin romper el diseño.
+- Formularios Mejorados:
+    - Clientes: Selector de nivel de fidelidad (Bronce, Plata, Oro, Platino).
+    - Ubicaciones: Visualización mejorada de Ciudad - Zona en los selectores.
+    - Lotes/Sublotes: Nuevos modales para creación manual de stock.
+
+3. ESTABILIDAD Y CÓDIGO
+- Correcciones TypeScript: Se resolvieron errores de tipos en 'Clientes.tsx' y se eliminaron importaciones no utilizadas en múltiples archivos.
+- Verificación de Compilación: Se validó que tanto el Backend (Maven) como el Frontend (Vite) compilen sin errores.
+- Datos Realistas: El sistema cuenta con un catálogo de perfumería completo (Perfumes Mujer, Hombre, Unisex, Sets, etc.) cargado directamente en Supabase.
+
+ESTADO ACTUAL: El sistema es 100% funcional, visualmente coherente y permite la gestión completa del inventario y las ventas.

@@ -1,0 +1,186 @@
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: Alertas Aqua de Belen
+    folder: Alertas
+    interval: 1m
+    rules:
+
+      # -------------------------------------------------------
+      # ALERTA 1: Gestor de Inventario (Spring Boot)
+      # Se activa cuando la latencia promedio supera 0.5 segundos
+      # Se provoca con un flood de peticiones desde CMD (simula ataque DDoS)
+      # -------------------------------------------------------
+      - uid: alerta-latencia-inventario
+        title: "Alta Latencia - Gestor de Inventario"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: "Prometheus"
+            model:
+              editorMode: code
+              expr: sum(rate(http_server_requests_seconds_sum[1m])) / sum(rate(http_server_requests_seconds_count[1m]))
+              instant: false
+              intervalMs: 1000
+              legendFormat: __auto
+              maxDataPoints: 43200
+              range: true
+              refId: A
+          - refId: B
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: "__expr__"
+            model:
+              conditions:
+                - evaluator:
+                    params: []
+                    type: gt
+                  operator:
+                    type: and
+                  query:
+                    params:
+                      - B
+                  reducer:
+                    params: []
+                    type: last
+                  type: query
+              datasource:
+                type: __expr__
+                uid: __expr__
+              expression: A
+              intervalMs: 1000
+              maxDataPoints: 43200
+              reducer: last
+              refId: B
+              type: reduce
+          - refId: C
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: "__expr__"
+            model:
+              conditions:
+                - evaluator:
+                    params:
+                      - 0.5
+                    type: gt
+                  operator:
+                    type: and
+                  query:
+                    params:
+                      - C
+                  reducer:
+                    params: []
+                    type: last
+                  type: query
+              datasource:
+                type: __expr__
+                uid: __expr__
+              expression: B
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: C
+              type: threshold
+        noDataState: NoData
+        execErrState: Error
+        for: 1m
+        annotations:
+          summary: "Posible sobrecarga o ataque - Gestor de Inventario"
+          description: "El backend principal (Spring Boot) lleva mas de 1 minuto respondiendo lentamente (mas de 500ms en promedio). Puede ser un flood de peticiones o un problema con la base de datos."
+        labels:
+          servicio: inventario
+          severidad: critica
+
+      # -------------------------------------------------------
+      # ALERTA 2: Web Comercial (Node.js Express)
+      # Se activa cuando hay errores HTTP 5xx sostenidos
+      # Se provoca enviando peticiones con datos invalidos o a rutas malas
+      # -------------------------------------------------------
+      - uid: alerta-errores-webcomercial
+        title: "Errores HTTP 5xx - Web Comercial"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: "Prometheus"
+            model:
+              editorMode: code
+              expr: sum(rate(http_request_duration_seconds_count{status_code=~"5.."}[1m]))
+              instant: false
+              intervalMs: 1000
+              legendFormat: __auto
+              maxDataPoints: 43200
+              range: true
+              refId: A
+          - refId: B
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: "__expr__"
+            model:
+              conditions:
+                - evaluator:
+                    params: []
+                    type: gt
+                  operator:
+                    type: and
+                  query:
+                    params:
+                      - B
+                  reducer:
+                    params: []
+                    type: last
+                  type: query
+              datasource:
+                type: __expr__
+                uid: __expr__
+              expression: A
+              intervalMs: 1000
+              maxDataPoints: 43200
+              reducer: last
+              refId: B
+              type: reduce
+          - refId: C
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: "__expr__"
+            model:
+              conditions:
+                - evaluator:
+                    params:
+                      - 0.01
+                    type: gt
+                  operator:
+                    type: and
+                  query:
+                    params:
+                      - C
+                  reducer:
+                    params: []
+                    type: last
+                  type: query
+              datasource:
+                type: __expr__
+                uid: __expr__
+              expression: B
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: C
+              type: threshold
+        noDataState: NoData
+        execErrState: Error
+        for: 1m
+        annotations:
+          summary: "La Web Comercial esta devolviendo errores a los clientes"
+          description: "El backend de Node.js esta generando errores HTTP 500 de forma continua. Clientes de la tienda online no pueden completar sus compras. Revisar logs del servicio webcomercial-backend."
+        labels:
+          servicio: webcomercial
+          severidad: critica

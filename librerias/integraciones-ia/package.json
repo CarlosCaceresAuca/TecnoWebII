@@ -1,0 +1,12 @@
+{
+  "name": "@aqua/integraciones-ia",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.7.2"
+  }
+}

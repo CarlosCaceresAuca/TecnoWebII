@@ -1,0 +1,20 @@
+apiVersion: 1
+
+policies:
+  - orgId: 1
+    receiver: Telegram Admin
+    group_by: ['alertname', 'servicio']
+    group_wait: 30s
+    group_interval: 5m
+    repeat_interval: 1h
+    routes:
+      - receiver: Telegram Admin
+        matchers:
+          - servicio = inventario
+        group_wait: 30s
+        repeat_interval: 1h
+      - receiver: Telegram Admin
+        matchers:
+          - servicio = webcomercial
+        group_wait: 30s
+        repeat_interval: 1h

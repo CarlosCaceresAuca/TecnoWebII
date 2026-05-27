@@ -1,0 +1,25 @@
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: Telegram Admin
+    receivers:
+      - uid: telegram-admin
+        type: telegram
+        settings:
+          bottoken: "8522668227:AAF69nEQh2xrCUv5EO7KCKyK7Whdyk0mDEI"
+          chatid: "6693959135"
+          message: |
+            🚨 *ALERTA - Aqua de Belen*
+
+            *{{ .CommonLabels.alertname }}*
+            📦 Servicio: {{ .CommonLabels.servicio }}
+            ⚠️ Severidad: {{ .CommonLabels.severidad }}
+
+            {{ range .Alerts.Firing }}
+            📋 {{ .Annotations.summary }}
+            {{ .Annotations.description }}
+            🕐 Desde: {{ .StartsAt }}
+            {{ end }}
+          parse_mode: Markdown
+        disableResolveMessage: false
